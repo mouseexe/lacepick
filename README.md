@@ -1,2 +1,2 @@
 # Lacepick
-Tailor made to torment Amelia.
+Tailor-made to torment Amelia.
