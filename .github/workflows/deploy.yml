@@ -1,0 +1,23 @@
+name: Deploy to turing
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_CLIENT_SECRET }}
+          tags: tag:ci
+
+      - name: Deploy on turing
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.TURING_HOST }}
+          username: ${{ secrets.TURING_USER }}
+          key: ${{ secrets.TURING_SSH_KEY }}
+          script: /home/mouseexe/bin/deploy-app /home/mouseexe/lacepick
